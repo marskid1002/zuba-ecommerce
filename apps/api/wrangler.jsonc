@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zuba-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-23",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "vars": {
+    "ENVIRONMENT": "development",
+    "FRONTEND_URL": "http://localhost:3000"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zuba-db",
+      "database_id": "REPLACE_AFTER_CF_CREATE"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "zuba-images",
+      "preview_bucket_name": "zuba-images-dev"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "REPLACE_AFTER_CF_CREATE",
+      "preview_id": "REPLACE_AFTER_CF_CREATE"
+    }
+  ]
+}

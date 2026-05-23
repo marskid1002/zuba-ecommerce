@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* ── 足霸品牌設計系統 ─────────────────── */
+:root {
+  /* 多色調系統 */
+  --zuba-black:   #0f0f0f;
+  --zuba-white:   #fafafa;
+  --zuba-orange:  #ff6b35;   /* 促銷、CTA */
+  --zuba-yellow:  #ffd700;   /* 強調 */
+  --zuba-green:   #00c896;   /* 成功、完成 */
+  --zuba-red:     #ff3b30;   /* 危險、黑名單 */
+  --zuba-blue:    #3b82f6;   /* 出貨中 */
+  --zuba-purple:  #8b5cf6;   /* 備貨中 */
+  --zuba-gray:    #6b7280;   /* 次要文字 */
+
+  /* 訂單狀態 */
+  --status-pending:   #f6ad55;
+  --status-packing:   #8b5cf6;
+  --status-shipping:  #3b82f6;
+  --status-completed: #00c896;
+  --status-no-pickup: #9ca3af;
+  --status-returned:  #ff3b30;
+}
+
+/* ── 全域樣式 ────────────────────────── */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--zuba-white);
+  color: var(--zuba-black);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 動效 ──────────────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.btn-press {
+  transition: transform 0.1s ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ── 骨架屏 ────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+/* ── 頁面淡入 ─────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.35s ease both; }
+
+/* ── 購物車飛入動畫 ─────────────────── */
+@keyframes flyToCart {
+  0%   { opacity: 1; transform: scale(1) translate(0, 0); }
+  60%  { opacity: 0.8; transform: scale(0.5) translate(60px, -80px); }
+  100% { opacity: 0; transform: scale(0.1) translate(120px, -160px); }
+}
+.fly-to-cart {
+  animation: flyToCart 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ── 輪播 ──────────────────────────── */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ── 訂單狀態 Badge ──────────────────── */
+.badge { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+.badge-pending   { background: #fef3c7; color: #d97706; }
+.badge-packing   { background: #ede9fe; color: #7c3aed; }
+.badge-shipping  { background: #dbeafe; color: #2563eb; }
+.badge-completed { background: #d1fae5; color: #059669; }
+.badge-no_pickup { background: #f3f4f6; color: #6b7280; }
+.badge-returned  { background: #fee2e2; color: #dc2626; }
